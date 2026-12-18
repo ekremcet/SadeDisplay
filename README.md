@@ -4,7 +4,12 @@ A small macOS menu bar app for fixing a display quickly: change its resolution
 (including HiDPI modes), refresh rate and brightness, and undo the change
 automatically if the screen ends up unusable.
 
-<img src="docs/panel.png" width="340" alt="The SadeDisplay panel: a display, its resolutions, refresh rates, brightness, HDR and rotation">
+<p>
+  <img src="docs/panel.png" width="340" alt="The SadeDisplay panel: a display, its HiDPI resolutions, refresh rates, brightness, HDR and rotation">
+  <img src="docs/panel-all-modes.png" width="340" alt="The same panel with All modes on, which adds the native and non-HiDPI resolutions">
+</p>
+
+Left: the default list of sharp (HiDPI) sizes. Right: the same panel with "All modes" on.
 
 ## What it does
 
