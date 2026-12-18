@@ -41,9 +41,8 @@ later (see "What was tested" for what has actually been tried). External
 display brightness uses a channel that exists only on Apple silicon Macs.
 
 The released app is signed with a Developer ID certificate (WITE BILISIM
-TEKNOLOJILERI ANONIM SIRKETI, team 7SZG9WY248) but is **not notarized**, so
-Gatekeeper still blocks a downloaded copy the first time. Allow it under System
-Settings › Privacy & Security ("Open Anyway"). Building from source avoids this.
+TEKNOLOJILERI ANONIM SIRKETI, team 7SZG9WY248) and notarized by Apple, so it
+opens like any other downloaded app.
 
 Start at login is off until you tick the checkbox in the panel.
 
