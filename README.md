@@ -31,18 +31,19 @@ new ones, and it installs no driver, kernel extension or virtual display.
 
 ## Install
 
-Download `SadeDisplay.app.zip` from the
-[latest release](https://github.com/ekremcet/SadeDisplay/releases/latest), unzip
-it and move the app to `/Applications`.
+Download `SadeDisplay-<version>-arm64.dmg` from the
+[latest release](https://github.com/ekremcet/SadeDisplay/releases/latest), open
+it and drag SadeDisplay to Applications. The same file is on
+[ekrcet.com/projects/sadedisplay](https://ekrcet.com/projects/sadedisplay).
 
 The released app is built for Apple silicon only and asks for macOS 14 or
 later (see "What was tested" for what has actually been tried). External
 display brightness uses a channel that exists only on Apple silicon Macs.
 
-The app is **ad-hoc signed and not notarized**, so Gatekeeper blocks a downloaded
-copy the first time. Allow it under System Settings › Privacy & Security
-("Open Anyway"); on older macOS versions, right-click the app and choose Open.
-Building from source avoids this.
+The released app is signed with a Developer ID certificate (WITE BILISIM
+TEKNOLOJILERI ANONIM SIRKETI, team 7SZG9WY248) but is **not notarized**, so
+Gatekeeper still blocks a downloaded copy the first time. Allow it under System
+Settings › Privacy & Security ("Open Anyway"). Building from source avoids this.
 
 Start at login is off until you tick the checkbox in the panel.
 
@@ -63,6 +64,11 @@ by hand and signs it ad hoc. In the macOS 27 SDK, SwiftUI's `@State` is a macro
 whose compiler plugin ships only with Xcode; when the default SDK fails for that
 reason, the script falls back to the newest macOS 26 SDK that the Command Line
 Tools install.
+
+`./package.sh` builds the release instead: it signs with the Developer ID
+certificate in your keychain (or `SIGN_IDENTITY`), packs
+`dist/SadeDisplay-<version>-<arch>.dmg`, and notarizes it when `NOTARY_PROFILE`
+names a `notarytool` keychain profile.
 
 ## Private and undocumented APIs
 
@@ -112,6 +118,9 @@ Never exercised:
 - Whether the HiDPI modes are still listed after a restart on a Mac where no
   other display tool has ever run.
 - Opening a copy downloaded from the release page.
+- Changing anything with the signed 1.0.1 build. It runs under the hardened
+  runtime, and only its read-only checks (`--dump`, `--modes`, `--current`) were
+  rerun; mode switching and DDC were verified on the ad-hoc build of the same source.
 
 **Real clicks:** the only control pressed with a real pointer was the Keep
 button. Everything else was driven by the app's own command-line self-tests,

@@ -25,5 +25,13 @@ if ! compile 2>/dev/null; then
   compile -sdk "$sdk"
 fi
 
-codesign --force --sign - "$app"
+# Signs ad hoc unless SIGN_IDENTITY names a certificate, e.g.
+# SIGN_IDENTITY="Developer ID Application: Name (TEAMID)" ./build.sh
+identity="${SIGN_IDENTITY:--}"
+if [[ "$identity" == "-" ]]; then
+  codesign --force --sign - "$app"
+else
+  codesign --force --options runtime --timestamp --sign "$identity" "$app"
+fi
+codesign --verify --strict "$app"
 echo "Built $app"
